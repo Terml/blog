@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Comment;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class CommentController extends Controller
+{
+    public function store(Request $request)
+    {
+        $request->validate([
+            'text' => 'required|string|max:1000',
+            'post_id' => 'required|exists:posts,id',
+        ]);
+
+        Comment::create([
+            'text' => $request->text,
+            'user_id' => Auth::id(),
+            'post_id' => $request->post_id,
+        ]);
+
+        return back()->with('success', 'Комментарий добавлен!');
+    }
+}
